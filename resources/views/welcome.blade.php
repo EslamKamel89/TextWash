@@ -22,9 +22,9 @@
 
     {{-- BACKGROUND --}}
     <div class="pointer-events-none fixed inset-0 overflow-hidden">
-        <div class="absolute left-0 top-0 h-96 w-96 rounded-full bg-cyan-500/10 blur-3xl"></div>
+        <div class="absolute left-0 top-0 h-96 w-96 rounded-full bg-cyan-500/5 blur-3xl"></div>
 
-        <div class="absolute bottom-0 right-0 h-96 w-96 rounded-full bg-indigo-500/10 blur-3xl"></div>
+        <div class="absolute bottom-0 right-0 h-96 w-96 rounded-full bg-indigo-500/5 blur-3xl"></div>
     </div>
 
     {{-- APP --}}
@@ -33,28 +33,30 @@
         class="relative z-10 flex h-screen flex-col overflow-hidden">
 
         {{-- HEADER --}}
-        <header class="border-b border-white/10 bg-zinc-950/80 backdrop-blur-xl">
+        <header class="shrink-0 border-b border-white/10 bg-zinc-950/90 backdrop-blur-xl">
 
-            <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3">
+            <div class="mx-auto flex max-w-7xl items-center justify-between px-3 py-2">
 
+                {{-- LEFT --}}
                 <div>
-                    <h1 class="text-xl font-black tracking-tight">
+                    <h1 class="text-lg font-black tracking-tight">
                         TextWash
                     </h1>
 
-                    <p class="mt-0.5 text-xs text-zinc-500">
+                    <p class="text-[10px] text-zinc-500">
                         Unicode sanitization workspace
                     </p>
                 </div>
 
-                <div class="hidden items-center gap-2 md:flex">
+                {{-- RIGHT --}}
+                <div class="hidden items-center gap-1.5 md:flex">
 
-                    <div class="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-medium text-emerald-300">
-                        Secure Processing
+                    <div class="rounded-full border border-emerald-500/20 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-medium text-emerald-300">
+                        Secure
                     </div>
 
-                    <div class="rounded-full border border-cyan-500/30 bg-cyan-500/10 px-2.5 py-1 text-[11px] font-medium text-cyan-300">
-                        Unicode Sanitization
+                    <div class="rounded-full border border-cyan-500/20 bg-cyan-500/10 px-2 py-0.5 text-[10px] font-medium text-cyan-300">
+                        Unicode
                     </div>
 
                 </div>
@@ -64,32 +66,32 @@
         </header>
 
         {{-- TOOLBAR --}}
-        <section class="border-b border-white/10 bg-zinc-950/70 backdrop-blur-xl">
+        <section class="shrink-0 border-b border-white/10 bg-zinc-950/80 backdrop-blur-xl">
 
-            <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3">
+            <div class="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-2">
 
                 {{-- LEFT --}}
-                <div class="flex flex-wrap items-center gap-2">
+                <div class="flex items-center gap-2">
 
                     <button
                         type="button"
                         @click="loadExample()"
-                        class="rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-sm font-medium transition hover:bg-white/10">
-                        Try Example
+                        class="rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium transition hover:bg-white/10">
+                        Example
                     </button>
 
-                    <label class="flex cursor-pointer items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-sm">
+                    {{-- <label class="flex cursor-pointer items-center gap-2 rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-xs">
 
                         <input
                             type="checkbox"
                             x-model="showInvisible"
-                            class="h-4 w-4 rounded border-zinc-700 bg-zinc-900 text-cyan-500 focus:ring-cyan-500">
+                            class="h-3.5 w-3.5 rounded border-zinc-700 bg-zinc-900 text-cyan-500 focus:ring-cyan-500">
 
                         <span>
-                            Show Invisible
+                            Invisible
                         </span>
 
-                    </label>
+                    </label> -}}
 
                 </div>
 
@@ -99,7 +101,7 @@
                     <button
                         type="button"
                         @click="showDiagnostics = !showDiagnostics"
-                        class="rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-sm font-medium transition hover:bg-white/10">
+                        class="rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium transition hover:bg-white/10">
                         <span x-show="!showDiagnostics">
                             Diagnostics
                         </span>
@@ -112,8 +114,8 @@
                     <button
                         type="submit"
                         form="clean-form"
-                        class="rounded-xl bg-cyan-500 px-5 py-2.5 text-sm font-bold text-black transition hover:bg-cyan-400">
-                        Clean Text
+                        class="rounded-lg bg-cyan-500 px-4 py-1.5 text-xs font-bold text-black transition hover:bg-cyan-400">
+                        Clean
                     </button>
 
                 </div>
@@ -122,7 +124,7 @@
 
         </section>
 
-        {{-- WORKSPACE --}}
+        {{-- MAIN --}}
         <main class="min-h-0 flex-1 overflow-hidden">
 
             <form
@@ -132,16 +134,16 @@
                 class="flex h-full flex-col overflow-hidden">
                 @csrf
 
-                {{-- WORKSPACE --}}
-                <div class="min-h-0 flex-1 overflow-hidden p-4">
+                {{-- SCROLLABLE WORKSPACE --}}
+                <div class="min-h-0 flex-1 overflow-y-auto p-3">
 
-                    <div class="mx-auto flex h-full max-w-7xl flex-col overflow-hidden rounded-3xl border border-white/10 bg-white/5 backdrop-blur-xl">
+                    <div class="mx-auto flex min-h-full max-w-7xl flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/5 backdrop-blur-xl">
 
                         {{-- TABS --}}
-                        <div class="flex items-center justify-between border-b border-white/10 px-4 py-3">
+                        <div class="flex shrink-0 items-center justify-between border-b border-white/10 px-3 py-2">
 
                             {{-- LEFT --}}
-                            <div class="flex items-center gap-2">
+                            <div class="flex items-center gap-1.5">
 
                                 <button
                                     type="button"
@@ -151,8 +153,8 @@
                                             ? 'bg-cyan-500 text-black'
                                             : 'bg-white/5 text-zinc-400 hover:bg-white/10'
                                     "
-                                    class="rounded-xl px-4 py-2 text-sm font-semibold transition">
-                                    Input Text
+                                    class="rounded-lg px-3 py-1.5 text-xs font-semibold transition">
+                                    Input
                                 </button>
 
                                 <button
@@ -163,18 +165,18 @@
                                             ? 'bg-emerald-500 text-black'
                                             : 'bg-white/5 text-zinc-400 hover:bg-white/10'
                                     "
-                                    class="rounded-xl px-4 py-2 text-sm font-semibold transition">
-                                    Cleaned Output
+                                    class="rounded-lg px-3 py-1.5 text-xs font-semibold transition">
+                                    Output
                                 </button>
 
                             </div>
 
                             {{-- RIGHT --}}
-                            <div class="hidden items-center gap-2 md:flex">
+                            <div class="hidden items-center gap-1.5 md:flex">
 
                                 <template x-if="activeTab === 'input'">
 
-                                    <div class="rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3 py-1 text-[11px] font-medium text-cyan-300">
+                                    <div class="rounded-full border border-cyan-500/20 bg-cyan-500/10 px-2 py-0.5 text-[10px] font-medium text-cyan-300">
                                         Source
                                     </div>
 
@@ -182,8 +184,8 @@
 
                                 <template x-if="activeTab === 'output'">
 
-                                    <div class="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-[11px] font-medium text-emerald-300">
-                                        Clean Output
+                                    <div class="rounded-full border border-emerald-500/20 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-medium text-emerald-300">
+                                        Clean
                                     </div>
 
                                 </template>
@@ -193,49 +195,50 @@
                         </div>
 
                         {{-- STATS --}}
-                        <div class="grid grid-cols-2 gap-2 border-b border-white/10 p-3 md:grid-cols-4">
+                        <div class="grid shrink-0 grid-cols-2 gap-2 border-b border-white/10 p-2 md:grid-cols-4">
 
+                            {{-- INPUT STATS --}}
                             <template x-if="activeTab === 'input'">
 
                                 <div class="contents">
 
-                                    <div class="rounded-xl border border-white/10 bg-black/20 p-3">
-                                        <div class="text-[10px] uppercase tracking-wide text-zinc-500">
+                                    <div class="rounded-lg border border-white/10 bg-black/20 p-2">
+                                        <div class="text-[9px] uppercase tracking-wide text-zinc-500">
                                             Characters
                                         </div>
 
                                         <div
-                                            class="mt-1 text-lg font-bold"
+                                            class="mt-1 text-sm font-bold"
                                             x-text="stats.characters"></div>
                                     </div>
 
-                                    <div class="rounded-xl border border-white/10 bg-black/20 p-3">
-                                        <div class="text-[10px] uppercase tracking-wide text-zinc-500">
+                                    <div class="rounded-lg border border-white/10 bg-black/20 p-2">
+                                        <div class="text-[9px] uppercase tracking-wide text-zinc-500">
                                             Words
                                         </div>
 
                                         <div
-                                            class="mt-1 text-lg font-bold"
+                                            class="mt-1 text-sm font-bold"
                                             x-text="stats.words"></div>
                                     </div>
 
-                                    <div class="rounded-xl border border-white/10 bg-black/20 p-3">
-                                        <div class="text-[10px] uppercase tracking-wide text-zinc-500">
+                                    <div class="rounded-lg border border-white/10 bg-black/20 p-2">
+                                        <div class="text-[9px] uppercase tracking-wide text-zinc-500">
                                             Lines
                                         </div>
 
                                         <div
-                                            class="mt-1 text-lg font-bold"
+                                            class="mt-1 text-sm font-bold"
                                             x-text="stats.lines"></div>
                                     </div>
 
-                                    <div class="rounded-xl border border-white/10 bg-black/20 p-3">
-                                        <div class="text-[10px] uppercase tracking-wide text-zinc-500">
+                                    <div class="rounded-lg border border-white/10 bg-black/20 p-2">
+                                        <div class="text-[9px] uppercase tracking-wide text-zinc-500">
                                             Size
                                         </div>
 
                                         <div
-                                            class="mt-1 text-lg font-bold"
+                                            class="mt-1 text-sm font-bold"
                                             x-text="stats.kb"></div>
                                     </div>
 
@@ -243,26 +246,27 @@
 
                             </template>
 
+                            {{-- OUTPUT STATS --}}
                             <template x-if="activeTab === 'output'">
 
                                 <div class="contents">
 
-                                    <div class="rounded-xl border border-white/10 bg-black/20 p-3">
-                                        <div class="text-[10px] uppercase tracking-wide text-zinc-500">
+                                    <div class="rounded-lg border border-white/10 bg-black/20 p-2">
+                                        <div class="text-[9px] uppercase tracking-wide text-zinc-500">
                                             Removed
                                         </div>
 
-                                        <div class="mt-1 text-lg font-bold text-emerald-300">
+                                        <div class="mt-1 text-sm font-bold text-emerald-300">
                                             {{ session('clean_result.removed_count', 0) }}
                                         </div>
                                     </div>
 
-                                    <div class="rounded-xl border border-white/10 bg-black/20 p-3">
-                                        <div class="text-[10px] uppercase tracking-wide text-zinc-500">
+                                    <div class="rounded-lg border border-white/10 bg-black/20 p-2">
+                                        <div class="text-[9px] uppercase tracking-wide text-zinc-500">
                                             Status
                                         </div>
 
-                                        <div class="mt-1 text-sm font-semibold text-cyan-300">
+                                        <div class="mt-1 text-xs font-semibold text-cyan-300">
                                             @if(session('clean_result'))
                                             Cleaned
                                             @else
@@ -271,12 +275,12 @@
                                         </div>
                                     </div>
 
-                                    <div class="rounded-xl border border-white/10 bg-black/20 p-3">
-                                        <div class="text-[10px] uppercase tracking-wide text-zinc-500">
+                                    <div class="rounded-lg border border-white/10 bg-black/20 p-2">
+                                        <div class="text-[9px] uppercase tracking-wide text-zinc-500">
                                             Score
                                         </div>
 
-                                        <div class="mt-1 text-sm font-semibold text-emerald-300">
+                                        <div class="mt-1 text-xs font-semibold text-emerald-300">
                                             @if(session('clean_result'))
                                             100%
                                             @else
@@ -285,12 +289,12 @@
                                         </div>
                                     </div>
 
-                                    <div class="rounded-xl border border-white/10 bg-black/20 p-3">
-                                        <div class="text-[10px] uppercase tracking-wide text-zinc-500">
+                                    <div class="rounded-lg border border-white/10 bg-black/20 p-2">
+                                        <div class="text-[9px] uppercase tracking-wide text-zinc-500">
                                             Pipeline
                                         </div>
 
-                                        <div class="mt-1 text-sm font-semibold text-indigo-300">
+                                        <div class="mt-1 text-xs font-semibold text-indigo-300">
                                             Active
                                         </div>
                                     </div>
@@ -302,9 +306,9 @@
                         </div>
 
                         {{-- EDITOR --}}
-                        <div class="min-h-0 flex-1 overflow-hidden p-3">
+                        <div class="min-h-0 flex-1 overflow-hidden p-2">
 
-                            {{-- INPUT TAB --}}
+                            {{-- INPUT --}}
                             <div
                                 x-show="activeTab === 'input'"
                                 x-transition
@@ -316,12 +320,12 @@
                                     x-model="inputText"
                                     @input="updateStats()"
                                     spellcheck="false"
-                                    class="h-full w-full resize-none overflow-y-auto rounded-2xl border border-white/10 bg-zinc-950/80 p-4 font-mono text-sm leading-6 text-zinc-100 outline-none transition focus:border-cyan-500/50 focus:ring-2 focus:ring-cyan-500/20"
+                                    class="h-full min-h-[300px] w-full resize-none overflow-y-auto rounded-xl border border-white/10 bg-zinc-950/80 p-3 font-mono text-xs leading-5 text-zinc-100 outline-none transition focus:border-cyan-500/50 focus:ring-1 focus:ring-cyan-500/20"
                                     placeholder="Paste your text here...">{{ old('text', session('original_text')) }}</textarea>
 
                             </div>
 
-                            {{-- OUTPUT TAB --}}
+                            {{-- OUTPUT --}}
                             <div
                                 x-show="activeTab === 'output'"
                                 x-transition
@@ -331,12 +335,12 @@
                                     readonly
                                     x-ref="output"
                                     spellcheck="false"
-                                    class="h-full w-full resize-none overflow-y-auto rounded-2xl border border-white/10 bg-zinc-950/80 p-4 pr-20 font-mono text-sm leading-6 text-zinc-100 outline-none">{{ session('clean_result.clean_text') }}</textarea>
+                                    class="h-full min-h-[300px] w-full resize-none overflow-y-auto rounded-xl border border-white/10 bg-zinc-950/80 p-3 pr-16 font-mono text-xs leading-5 text-zinc-100 outline-none">{{ session('clean_result.clean_text') }}</textarea>
 
                                 <button
                                     type="button"
                                     @click="copyOutput()"
-                                    class="absolute right-4 top-4 rounded-lg border border-white/10 bg-white/10 px-3 py-2 text-xs font-medium transition hover:bg-white/20">
+                                    class="absolute right-3 top-3 rounded-lg border border-white/10 bg-white/10 px-2.5 py-1.5 text-[10px] font-medium transition hover:bg-white/20">
                                     Copy
                                 </button>
 
@@ -347,9 +351,9 @@
                         {{-- VALIDATION --}}
                         @error('text')
 
-                        <div class="border-t border-white/10 p-3">
+                        <div class="shrink-0 border-t border-white/10 p-2">
 
-                            <div class="rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-300">
+                            <div class="rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-xs text-red-300">
                                 {{ $message }}
                             </div>
 
@@ -361,130 +365,52 @@
 
                 </div>
 
-                {{-- DIAGNOSTICS --}}
-                <section
+                {{-- STICKY FOOTER DIAGNOSTICS --}}
+                <footer
                     x-show="showDiagnostics"
                     x-transition
-                    class="border-t border-white/10 bg-zinc-950/90 backdrop-blur-xl">
+                    class="shrink-0 border-t border-white/10 bg-zinc-950/95 backdrop-blur-xl">
 
-                    <div class="mx-auto max-w-7xl p-4">
+                    <div class="mx-auto flex max-w-7xl flex-wrap items-center gap-2 px-3 py-2 text-[10px]">
 
-                        <div class="grid grid-cols-1 gap-4 xl:grid-cols-3">
+                        <div class="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-zinc-300">
+                            Removed:
+                            <span class="font-semibold text-emerald-300">
+                                {{ session('clean_result.removed_count', 0) }}
+                            </span>
+                        </div>
 
-                            {{-- PIPELINE --}}
-                            <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+                        <div class="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-zinc-300">
+                            Pipeline:
+                            <span class="font-semibold text-cyan-300">
+                                Active
+                            </span>
+                        </div>
 
-                                <h3 class="text-sm font-semibold">
-                                    Cleaning Pipeline
-                                </h3>
+                        <div class="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-zinc-300">
+                            Unicode:
+                            <span class="font-semibold text-emerald-300">
+                                Sanitized
+                            </span>
+                        </div>
 
-                                <div class="mt-3 flex flex-wrap gap-2 text-xs text-zinc-400">
+                        <div class="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-zinc-300">
+                            Storage:
+                            <span class="font-semibold text-indigo-300">
+                                Temporary
+                            </span>
+                        </div>
 
-                                    <div class="rounded-full border border-white/10 bg-black/20 px-3 py-2">
-                                        UTF-8 BOM Removal
-                                    </div>
-
-                                    <div class="rounded-full border border-white/10 bg-black/20 px-3 py-2">
-                                        Invisible Unicode Scan
-                                    </div>
-
-                                    <div class="rounded-full border border-white/10 bg-black/20 px-3 py-2">
-                                        Control Character Removal
-                                    </div>
-
-                                    <div class="rounded-full border border-white/10 bg-black/20 px-3 py-2">
-                                        Space Normalization
-                                    </div>
-
-                                </div>
-
-                            </div>
-
-                            {{-- REPORT --}}
-                            <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
-
-                                <h3 class="text-sm font-semibold">
-                                    Cleaning Report
-                                </h3>
-
-                                <div class="mt-3 space-y-2">
-
-                                    <div class="flex items-center justify-between rounded-xl border border-white/10 bg-black/20 p-3">
-
-                                        <div class="text-xs text-zinc-400">
-                                            Removed Characters
-                                        </div>
-
-                                        <div class="text-lg font-black text-emerald-300">
-                                            {{ session('clean_result.removed_count', 0) }}
-                                        </div>
-
-                                    </div>
-
-                                    <div class="flex items-center justify-between rounded-xl border border-white/10 bg-black/20 p-3">
-
-                                        <div class="text-xs text-zinc-400">
-                                            Unicode Sanitization
-                                        </div>
-
-                                        <div class="text-xs font-semibold text-cyan-300">
-                                            Completed
-                                        </div>
-
-                                    </div>
-
-                                </div>
-
-                            </div>
-
-                            {{-- PRIVACY --}}
-                            <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
-
-                                <h3 class="text-sm font-semibold">
-                                    Privacy & Security
-                                </h3>
-
-                                <div class="mt-3 space-y-3 text-xs text-zinc-400">
-
-                                    <div class="flex items-start gap-2">
-
-                                        <div class="mt-1 h-2 w-2 rounded-full bg-emerald-400"></div>
-
-                                        <div>
-                                            Your text is processed securely.
-                                        </div>
-
-                                    </div>
-
-                                    <div class="flex items-start gap-2">
-
-                                        <div class="mt-1 h-2 w-2 rounded-full bg-cyan-400"></div>
-
-                                        <div>
-                                            Submitted content is not permanently stored.
-                                        </div>
-
-                                    </div>
-
-                                    <div class="flex items-start gap-2">
-
-                                        <div class="mt-1 h-2 w-2 rounded-full bg-indigo-400"></div>
-
-                                        <div>
-                                            Hidden Unicode and suspicious formatting are sanitized safely.
-                                        </div>
-
-                                    </div>
-
-                                </div>
-
-                            </div>
-
+                        <div class="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-zinc-300">
+                            Shortcut:
+                            <span class="font-semibold text-cyan-300">
+                                Ctrl + Enter
+                            </span>
                         </div>
 
                     </div>
 
-                </section>
+                </footer>
 
             </form>
 
