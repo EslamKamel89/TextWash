@@ -98,6 +98,8 @@
                 {{-- RIGHT --}}
                 <div class="flex items-center gap-2">
 
+                    @if(session('clean_result'))
+
                     <button
                         type="button"
                         @click="showDiagnostics = !showDiagnostics"
@@ -110,6 +112,8 @@
                             Hide
                         </span>
                     </button>
+
+                    @endif
 
                     <button
                         type="submit"
